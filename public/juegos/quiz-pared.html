@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aguanta o revienta — Fitosensible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a:#f4e6cf; --bg-b:#ecd7b4;
+    --amber-d:#8a5a1e; --dorado:#c9822c; --ink:#3b2b18; --ink-soft:#6b5a41;
+    --card:#fbf3e4; --card-line:#e6d6b8; --shadow:rgba(90,60,20,.22);
+    --pared:#639922; --presion:#d85a30; --ok:#639922; --no:#d85a30;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(120% 90% at 50% 6%, var(--bg-a) 0%, var(--bg-b) 70%, #ddc196 100%);
+    display:block;
+    padding:clamp(6px,2vw,18px);-webkit-font-smoothing:antialiased}
+  .game{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(8px,1.8vw,12px)}
+  .eyebrow{font-weight:800;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--amber-d);display:flex;align-items:center;gap:.5em;margin:0}
+  .eyebrow .dot{width:.5em;height:.5em;border-radius:50%;background:var(--dorado);box-shadow:0 0 0 3px rgba(201,130,44,.28)}
+  h1{font-family:"Fredoka";font-weight:600;font-size:clamp(1.3rem,5vw,1.6rem);line-height:1.1;margin:.12em 0 0}
+  .sub{margin:.28em 0 0;color:var(--ink-soft);font-size:clamp(.86rem,2.5vw,.93rem);max-width:44ch;line-height:1.45}
+
+  .bars{display:flex;gap:8px}
+  .b{flex:1}
+  .b .lb{font-size:.64rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px}
+  .b .tr{height:9px;background:rgba(255,255,255,.65);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(90,60,20,.12)}
+  .b .tr i{display:block;height:100%;border-radius:999px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .b.pared i{background:linear-gradient(90deg,var(--pared),#8fbc63)}
+  .b.pres i{background:linear-gradient(90deg,var(--presion),#e88160)}
+
+  .card{background:var(--card);border:1px solid var(--card-line);border-radius:20px;
+    padding:clamp(16px,4vw,22px);box-shadow:0 16px 30px -20px var(--shadow),0 5px 12px -10px var(--shadow);
+    min-height:280px;display:flex;flex-direction:column;justify-content:center}
+  .capa{animation:rise .45s cubic-bezier(.34,1.4,.64,1) both;text-align:center}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .emo{font-size:2.4rem;line-height:1;margin-bottom:.35rem;animation:pop .5s ease both}
+  @keyframes pop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+  .capa h2{font-family:"Fredoka";font-weight:600;font-size:1.2rem;margin:0 0 .5em;line-height:1.2}
+  .capa p{margin:0 0 .7em;font-size:.9rem;line-height:1.5}
+  .dato{background:rgba(201,130,44,.14);border-radius:12px;padding:.65rem .85rem;font-size:.82rem;
+    line-height:1.45;text-align:left;margin:0 0 1rem}
+  .hl{background:linear-gradient(180deg,transparent 62%,#f3cf8f 62%);font-weight:700;padding:0 .1em}
+
+  .pregunta{font-family:"Fredoka";font-weight:600;font-size:1.05rem;line-height:1.35;margin:0 0 1rem;text-align:left}
+  .contador{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+    text-align:left;margin:0 0 .4rem}
+  .opts{display:flex;flex-direction:column;gap:.5rem}
+  .opt{appearance:none;cursor:pointer;text-align:left;font-family:"Nunito";font-weight:700;font-size:.88rem;
+    border-radius:13px;padding:.7em .9em;border:1.5px solid var(--card-line);background:#fff;color:var(--ink);
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .15s,border-color .15s}
+  .opt:hover:not(:disabled){border-color:var(--dorado)}
+  .opt:active:not(:disabled){transform:translateY(1px)}
+  .opt:disabled{cursor:default}
+  .opt.ok{background:rgba(99,153,34,.16);border-color:var(--ok);animation:shakeok .35s ease}
+  .opt.no{background:rgba(216,90,48,.16);border-color:var(--no);animation:shakeno .35s ease}
+  @keyframes shakeok{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+  @keyframes shakeno{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .fb{font-size:.82rem;line-height:1.4;margin:.6rem 0 0;padding:.55rem .75rem;border-radius:10px;text-align:left}
+  .fb.ok{background:rgba(99,153,34,.12);color:#3b5c14}
+  .fb.no{background:rgba(216,90,48,.12);color:#7a2e17}
+
+  .btn{appearance:none;cursor:pointer;font-family:"Fredoka";font-weight:600;font-size:.94rem;border-radius:13px;
+    padding:.66em 1.3em;border:none;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .18s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--amber-d);color:#fff;box-shadow:0 8px 16px -8px var(--amber-d)}
+  .btn-primary:hover{background:#6f4718}
+  .credit{text-align:center;font-size:.75rem;color:var(--ink-soft);margin:0}
+</style>
+</head>
+<body>
+<main class="game">
+  <header>
+    <p class="eyebrow"><span class="dot"></span>Fitosensible · quiz</p>
+    <h1>Aguanta o revienta</h1>
+    <p class="sub">Un tabachín te tumbó por puro desdén, sin pedir permiso. Ahora te toca a ti: cada acierto teje tu pared, cada error te sube la presión. Crecer es puro equilibrio entre ceder y no reventar.</p>
+  </header>
+
+  <div class="bars">
+    <div class="b pared"><div class="lb">Pared</div><div class="tr"><i id="b-pared" style="width:30%"></i></div></div>
+    <div class="b pres"><div class="lb">Presión</div><div class="tr"><i id="b-pres" style="width:0%"></i></div></div>
+  </div>
+
+  <section class="card" id="stage"></section>
+  <p class="credit">Un quiz de <strong>Fitosensible</strong></p>
+</main>
+
+<script>
+const BANCO=[
+  {q:"¿Por qué el agua entra sola a una célula vegetal, sin que nadie la empuje?",
+   o:["Porque hay más cosas disueltas adentro que afuera, y el agua se mueve hacia allá (ósmosis)",
+      "Porque la célula la succiona con una bomba especial",
+      "Porque la pared celular tiene agujeros que solo dejan pasar agua hacia adentro"],
+   ok:0, fb:"Es ósmosis: el agua se mueve sola hacia donde hay más cosas disueltas. Nadie la empuja."},
+  {q:"Una célula tuya (animal), metida en agua pura, ¿qué le pasa?",
+   o:["Se hincha y truena, porque no tiene pared que la detenga",
+      "No le pasa nada, tu piel repele el agua",
+      "Se encoge, porque el agua sale de la célula"],
+   ok:0, fb:"Sin pared, el agua entra sin freno hasta que la célula revienta. Por eso las tuyas nunca están en agua pura."},
+  {q:"¿Qué detiene realmente la entrada de agua a una célula vegetal?",
+   o:["Que las concentraciones de adentro y afuera se emparejan",
+      "La pared, que no la deja hincharse más y genera presión de regreso",
+      "Una válvula en la membrana que se cierra sola"],
+   ok:1, fb:"Nunca se emparejan las concentraciones. Es la pared, apretando de vuelta, la que le pone un alto."},
+  {q:"¿De qué está hecha principalmente la pared celular?",
+   o:["De proteínas parecidas al colágeno de tus huesos",
+      "De sales minerales, como el caparazón de un caracol",
+      "De celulosa, que es azúcar encadenada en hilos"],
+   ok:2, fb:"Azúcar encadenada en hilos larguísimos. La misma glucosa de la fruta, vuelta cable."},
+  {q:"¿Cómo hace la célula el azúcar con la que teje su pared?",
+   o:["La absorbe directo de la tierra por la raíz",
+      "Con luz, agua y aire (dióxido de carbono)",
+      "La fabrica descomponiendo su propia pared vieja"],
+   ok:1, fb:"Con luz, agua y aire. Un árbol es, en buena medida, aire endurecido."},
+  {q:"¿Cómo se llama la máquina que hila la celulosa y construye la pared?",
+   o:["Clorofila sintasa","Mitocondria celular","Celulosa sintasa"],
+   ok:2, fb:"Celulosa sintasa: sin mayor misterio, sintetiza celulosa. Y camina mientras teje."},
+  {q:"Para crecer sin reventar, la célula…",
+   o:["Disuelve por completo su pared vieja y teje una nueva desde cero",
+      "Se echa ácido a su propia pared para aflojarla justo donde necesita",
+      "Deja de absorber agua hasta que termina de crecer"],
+   ok:1, fb:"Se echa ácido encima. Suena a locura, pero así despierta a las expansinas."},
+  {q:"¿Qué frena el crecimiento antes de que la célula reviente?",
+   o:["Un mensaje que manda el núcleo cuando detecta peligro",
+      "La falta de luz solar",
+      "Calcio, que entra cuando la pared se estira de más y apaga el ácido"],
+   ok:2, fb:"Calcio. Entra justo a tiempo, apaga las bombas de ácido, y la pared se vuelve a apretar."},
+  {q:"La lignina en la pared celular sirve para…",
+   o:["Darle color verde a la planta","Atraer polinizadores con su aroma","Volverla rígida, impermeable y resistente"],
+   ok:2, fb:"Vuelve la pared tiesa e impermeable. Sin lignina no habría troncos, ni bosques, ni sombra."},
+  {q:"¿Qué es el cámbium?",
+   o:["El centro del tronco, la parte más dura y vieja",
+      "La primera raíz que sale de una semilla",
+      "La única capa realmente viva en el tronco de un árbol, justo bajo la corteza"],
+   ok:2, fb:"Una capa que podrías raspar con la uña. Eso, y las hojas y flores, es todo lo que respira en un árbol."},
+  {q:"El corazón del tronco, esas células ya \u201cjubiladas\u201d y selladas con resinas, está…",
+   o:["Vivo, y es donde el árbol guarda su savia","Hueco, como un tubo de agua sin nada dentro","Muerto, y solo sirve de soporte estructural"],
+   ok:2, fb:"Muerto. Nomás carga peso. La madera fina, la que se cotiza, es puro cementerio bien acomodado."},
+  {q:"¿Cuánta presión aguanta, más o menos, una célula vegetal turgente?",
+   o:["Casi nada, apenas se nota","La misma presión que el aire de un globo de fiesta","Hasta cinco veces la presión de la llanta de tu coche"],
+   ok:2, fb:"Cinco llantas de coche, tranquilamente, todos los días, sin despeinarse."}
+];
+
+const PER_GAME=8;
+const SHARE_URL='https://fitosensible.com/blog/contra-la-pared-mi-amor';
+let quiz=[], idx=0, aciertos=0, respondido=false;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const stage=document.getElementById('stage');
+const bPared=document.getElementById('b-pared'), bPres=document.getElementById('b-pres');
+let pared=30, presion=0;
+
+function render(){
+  bPared.style.width=pared+'%';
+  bPres.style.width=presion+'%';
+}
+
+function start(){
+  quiz=shuffle(BANCO).slice(0,PER_GAME).map(it=>{
+    const ops=it.o.map((t,i)=>({t,ok:i===it.ok}));
+    return {q:it.q, fb:it.fb, ops:shuffle(ops)};
+  });
+  idx=0; aciertos=0; pared=30; presion=0; render();
+  pregunta();
+}
+
+function pregunta(){
+  respondido=false;
+  const it=quiz[idx];
+  let html='<div class="capa">';
+  html+='<p class="contador">Pregunta '+(idx+1)+' de '+quiz.length+'</p>';
+  html+='<p class="pregunta">'+it.q+'</p>';
+  html+='<div class="opts">';
+  it.ops.forEach((o,i)=>{
+    html+='<button class="opt" data-ok="'+o.ok+'" data-i="'+i+'">'+o.t+'</button>';
+  });
+  html+='</div><div id="fbSlot"></div></div>';
+  stage.innerHTML=html;
+  stage.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click',()=>responder(b));
+  });
+}
+
+function responder(btn){
+  if(respondido) return;
+  respondido=true;
+  const ok=btn.getAttribute('data-ok')==='true';
+  stage.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  btn.classList.add(ok?'ok':'no');
+  if(ok){
+    aciertos++;
+    pared=Math.min(100,pared+9);
+  } else {
+    presion=Math.min(100,presion+13);
+    stage.querySelectorAll('.opt').forEach(b=>{ if(b.getAttribute('data-ok')==='true') b.classList.add('ok'); });
+  }
+  render();
+  const fb=document.createElement('div');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.textContent=quiz[idx].fb;
+  document.getElementById('fbSlot').appendChild(fb);
+  const next=document.createElement('button');
+  next.className='btn btn-primary';
+  next.style.marginTop='.85rem';
+  next.textContent= idx<quiz.length-1 ? 'Siguiente' : 'Ver resultado';
+  next.onclick=avanzar;
+  document.getElementById('fbSlot').appendChild(next);
+}
+
+function avanzar(){
+  idx++;
+  if(idx<quiz.length){ pregunta(); } else { final(); }
+}
+
+function final(){
+  let nivel;
+  if(presion>=70 || pared<40) nivel='revienta';
+  else if(aciertos>=quiz.length-1) nivel='florece';
+  else nivel='sobrevive';
+
+  const F={
+    florece:['🌸','Rompiste la banqueta',
+      'Tu pared quedó fuerte, tejida sin huecos. La presión que entró se volvió fuerza, y esa fuerza se volvió flor.',
+      'Una raíz no gana por ser más dura que el concreto: gana porque nunca retrocede. Lo que empuja un año, ya no lo suelta al siguiente.'],
+    sobrevive:['🌱','Sobreviviste, apenas',
+      'Tu pared aguantó, pero con más agujeros de los que quisieras. No reventaste, y eso ya es ganar contra la presión.',
+      'Las expansinas aflojan la pared en unos cuantos nudos muy concretos. Un solo punto débil, sin reforzar, es lo único que hace falta para perderlo todo.'],
+    revienta:['💥','Reventaste',
+      'La pared no aguantó la presión que traías encima. Ni el desdén de un tabachín se gana así nomás.',
+      'Una célula sin pared fuerte no aguanta el agua que le entra por ósmosis: se hincha y truena, igual que un glóbulo rojo metido en agua pura.']
+  }[nivel];
+
+  stage.innerHTML=
+    '<div class="capa"><div class="emo">'+F[0]+'</div><h2>'+F[1]+'</h2>'+
+    '<p>'+F[2]+'</p>'+
+    '<div class="dato">'+F[3]+'</div>'+
+    '<p style="font-size:.8rem;color:var(--ink-soft);margin:0 0 1rem;">Acertaste '+aciertos+' de '+quiz.length+'.</p>'+
+    '<div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">'+
+    '<button class="btn btn-primary" id="btn-share">Compartir</button>'+
+    '<button class="btn" style="background:transparent;color:var(--amber-d);border:1.5px solid rgba(138,90,30,.3);box-shadow:none;" onclick="start()">Otra vez</button>'+
+    '</div></div>';
+
+  document.getElementById('btn-share').addEventListener('click', function(){
+    var txt='Resulté "'+F[1]+'" '+F[0]+' en el quiz de Fitosensible. ¿Tú aguantas o revientas?';
+    var url='https://wa.me/?text=' + encodeURIComponent(txt + ' ' + SHARE_URL);
+    window.open(url, '_blank');
+  });
+}
+
+function fitHeight(){
+  try{
+    var c=document.querySelector('.game'); if(!c) return;
+    var h=Math.ceil(c.getBoundingClientRect().height)+20;
+    if(window.frameElement){ window.frameElement.style.height = h + 'px'; }
+  }catch(e){}
+}
+if(window.ResizeObserver){ try{ new ResizeObserver(fitHeight).observe(document.querySelector('.game')); }catch(e){} }
+window.addEventListener('load', fitHeight);
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitHeight); }
+
+start();
+fitHeight();
+</script>
+</body>
+</html>
