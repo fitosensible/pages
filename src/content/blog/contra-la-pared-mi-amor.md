@@ -4,6 +4,7 @@ fecha: 2026-08-16
 autor: Pedro Jiménez-Sandoval
 imagen: "/img/tabachin-portada.png"
 descripcion: "Una raíz de tabachín levanta la banqueta sin músculos ni prisa. La historia de la pared que encierra a cada célula vegetal, la presión que la vuelve fuerza, y la belleza que sale de estar encerrada."
+interactivos: ["quiz"]
 ---
 
 <figure style="margin: 0 0 1.5rem;">
@@ -198,7 +199,7 @@ Que una mesa esté muerta no sorprende a nadie; lo que sorprende es que **la mad
 
 Esa alacena es apenas un puñado de células vivas, perdidas entre tubos muertos. Pero la que de verdad **fabrica** —la que hace crecer el tronco, la que engorda cada anillo— es otra: una película delgadita, de unas cuantas células de grosor, escondida justo debajo de la corteza. Se llama **cámbium**, del latín *cambiare*: cambiar, la misma raíz de "cambio" y de "canje". La capa donde el árbol se renueva. Eso, más las hojas y las flores, es todo lo que respira en un árbol.
 
-Y esa pared, la de esta capa viva, no es nada más soporte y esqueleto —en toda la madera muerta que la rodea, en cambio, ya no pasa nada de esto—. Porque el resquicio finísimo entre ella y la **membrana** —la verdadera frontera de la célula con el mundo— no está vacío ni quieto. Ahí pasan **cositas** todo el tiempo: recados y fragmentos que las células se mandan unas a otras, avisos que llegan de más afuera todavía. Cementada y sin poder moverse, es en esa orilla donde la planta se entera del mundo y decide qué hacer. Sin ojos, sin oídos, sin dar un paso. Pero cómo lo hace es otra historia, y la vamos a contar pronto.
+Y esa pared, la de esta capa viva, no es nada más soporte y esqueleto. Porque justo entre ella y la **membrana** —la piel de la célula, su verdadera frontera con el mundo— hay un resquicio finísimo que no está vacío ni quieto. Ahí pasan **cositas** todo el tiempo: recados y fragmentos que las células se mandan unas a otras, avisos que llegan de más afuera todavía. Cementada y sin poder moverse, es en esa orilla donde la planta se entera del mundo y decide qué hacer. Sin ojos, sin oídos, sin dar un paso. En toda la madera muerta que la rodea, en cambio, ya no pasa nada de esto —ahí ya no hay quién escuche—. Pero cómo lo hace la que sí está viva es otra historia, y la vamos a contar pronto.
 
 <blockquote class="pull-quote">
     Un tabachín entero se sostiene sobre una capa viva que podrías raspar con la uña.
