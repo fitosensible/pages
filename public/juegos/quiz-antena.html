@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz — ¿Qué tan buena antena eres?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--papel:#F4EFE3;--verde:#163A2E;--tinta:#1B2A22;--dorado:#C08A2D;--rojo:#b23a3a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  body{font-family:'Work Sans',sans-serif;color:var(--tinta);display:flex;align-items:flex-start;
+    justify-content:center;padding:10px;-webkit-font-smoothing:antialiased}
+  .card{width:100%;max-width:460px;
+    background:linear-gradient(165deg,#EEF2E9 0%,#E3EADB 55%,#DCE6D2 100%);
+    border:1px solid rgba(22,58,46,0.18);border-radius:20px;
+    box-shadow:0 18px 40px -18px rgba(22,58,46,0.45),inset 0 1px 0 rgba(255,255,255,0.6);
+    padding:1.7rem 1.6rem 1.5rem;overflow:hidden}
+  .top{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--dorado);
+    font-weight:700;display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem}
+  .top .dot{width:7px;height:7px;border-radius:50%;background:var(--dorado);display:inline-block}
+  .title{font-family:'Newsreader',serif;font-weight:600;font-size:1.5rem;color:var(--verde);
+    line-height:1.15;margin-bottom:1.1rem}
+  .bar{height:7px;background:rgba(22,58,46,0.13);border-radius:999px;overflow:hidden;margin-bottom:0.5rem}
+  .bar-fill{height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--dorado),#e0b25e);
+    transition:width 0.45s cubic-bezier(.4,0,.2,1)}
+  .counter{font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;
+    color:rgba(22,58,46,0.5);font-weight:600;margin-bottom:1.15rem}
+  .stage{position:relative}
+  .q{animation:fadeUp 0.4s ease both}
+  .q-text{font-family:'Newsreader',serif;font-weight:500;font-size:1.28rem;color:var(--verde);
+    line-height:1.3;margin-bottom:1.1rem}
+  .opts{display:flex;flex-direction:column;gap:0.55rem}
+  .opt{font-family:'Work Sans',sans-serif;font-size:0.98rem;text-align:left;padding:0.8rem 1rem;
+    border:1.5px solid rgba(22,58,46,0.16);border-radius:12px;background:rgba(255,255,255,0.65);
+    color:var(--tinta);cursor:pointer;line-height:1.35;
+    transition:transform .12s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+  .opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--dorado);
+    box-shadow:0 6px 14px -8px rgba(22,58,46,0.5)}
+  .opt:disabled{cursor:default}
+  .opt.ok{background:var(--verde);color:#F4EFE3;border-color:var(--verde);animation:pop .4s ease}
+  .opt.no{background:var(--rojo);color:#fff;border-color:var(--rojo);animation:shake .4s ease}
+  .foot{margin-top:1.1rem;display:flex;align-items:center;gap:0.9rem;justify-content:space-between;
+    flex-wrap:wrap;min-height:2.4rem}
+  .fb{font-size:0.9rem;color:rgba(22,58,46,0.8);font-style:italic;flex:1;min-width:58%;
+    animation:fadeUp .35s ease both}
+  .btn{font-family:'Work Sans',sans-serif;font-size:0.9rem;font-weight:600;padding:0.6rem 1.25rem;
+    border:none;border-radius:999px;cursor:pointer;background:var(--verde);color:#F4EFE3;
+    white-space:nowrap;transition:transform .12s ease,background .15s ease,box-shadow .15s ease;
+    box-shadow:0 8px 18px -10px rgba(22,58,46,0.7);animation:fadeUp .35s ease both}
+  .btn:hover{background:var(--dorado);transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;color:var(--verde);border:1.5px solid rgba(22,58,46,0.3);box-shadow:none}
+  .btn-ghost:hover{background:var(--verde);color:#F4EFE3}
+  .result{text-align:center;padding:0.4rem 0 0.3rem;animation:popIn .5s cubic-bezier(.2,.8,.2,1) both}
+  .result .emoji{font-size:3rem;line-height:1;margin-bottom:0.5rem;animation:popIn .55s ease both;animation-delay:.1s}
+  .result .res-name{font-family:'Newsreader',serif;font-size:1.7rem;color:var(--verde);
+    line-height:1.15;margin-bottom:0.15rem;font-weight:600}
+  .result .score-num{font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--dorado);font-weight:700;margin-bottom:0.7rem}
+  .result .res-msg{font-size:1rem;color:var(--tinta);max-width:32ch;margin:0 auto 1.3rem;line-height:1.45}
+  .result-btns{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}38%{transform:translateX(7px)}58%{transform:translateX(-5px)}78%{transform:translateX(5px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="top"><span class="dot"></span> Fitosensible · Quiz</p>
+  <h2 class="title">📡 ¿Qué tan buena antena eres?</h2>
+  <div class="bar"><div class="bar-fill" id="fill"></div></div>
+  <p class="counter" id="counter"></p>
+  <div class="stage" id="stage"></div>
+</div>
+
+<script>
+(function(){
+  // === CONFIG: cambia esto si reutilizas el quiz en otro artículo ===
+  var SHARE_URL = 'https://fitosensible.com/blog/cuando-una-migaja-me-toque'; // TODO: confirmar slug real
+  var PER_GAME = 5; // cuántas preguntas por partida
+
+  // === BANCO DE PREGUNTAS (11) ===
+  var BANK = [
+    { q:"A la antena que siente las migajas de la pared le dicen de dos formas distintas. ¿Por qué?", o:[
+      {t:"Dos grupos la encontraron por separado, casi al mismo tiempo, sin saber uno del otro.",ok:true,fb:"Tal cual: IGP1 y CORK1 son el mismo receptor, bautizado dos veces."},
+      {t:"Cambió de nombre cuando se mudó de laboratorio.",ok:false,fb:"Jaja no, los genes no se mudan. Son dos grupos que la encontraron por separado."},
+      {t:"Uno es el nombre científico y el otro el apodo cariñoso.",ok:false,fb:"Nel, los dos son nombres “oficiales”. Simplemente dos equipos llegaron casi al mismo tiempo."}
+    ]},
+    { q:"¿Qué tiene de especial el aviso que manda esta antena, comparado con otras alarmas de daño?", o:[
+      {t:"Avisa antes de que exista una sola baja que lamentar; otras alarmas solo salen cuando una célula ya murió.",ok:true,fb:"Exacto. Esta antena no espera el luto."},
+      {t:"Avisa más fuerte, para que se oiga en toda la hoja.",ok:false,fb:"No es volumen, es momento: avisa antes, no después de una muerte."},
+      {t:"Solo avisa de noche, cuando hay menos ruido molecular.",ok:false,fb:"Nel. Lo especial es que avisa antes de la muerte de una célula, no la hora del día."}
+    ]},
+    { q:"En cuanto la célula siente la primera migaja, ¿qué hace?", o:[
+      {t:"No ataca todavía: fabrica un ejército de antenas-pregunta para averiguar quién es el culpable.",ok:true,fb:"Así es. Pregunta antes de pelear — esto es lo que documentamos, no solo lo bonito de decir."},
+      {t:"Ataca de inmediato a lo que sea, por si las dudas.",ok:false,fb:"Eso sale carísimo, y hasta la envenena a ella misma. Primero pregunta."},
+      {t:"Se desconecta de sus vecinas para no contagiarlas del miedo.",ok:false,fb:"Al revés: manda mensajeros para que las vecinas también se pongan a preguntar."}
+    ]},
+    { q:"¿Por qué a estas antenas se les llama, técnicamente, “receptores de membrana”?", o:[
+      {t:"Porque están en la membrana y son receptores. Así de creativos son los científicos.",ok:true,fb:"Tal cual lo dice el artículo, sin pena: ese es el nivel de originalidad del nombre."},
+      {t:"Porque las descubrió el Dr. Membrana en 1962.",ok:false,fb:"No existe el Dr. Membrana. Es literal: están en la membrana y son receptores."},
+      {t:"Viene del griego “membranos”, el que recibe visitas.",ok:false,fb:"Bonita etimología inventada, pero no. Es tan literal que da risa."}
+    ]},
+    { q:"Una de las defensas más radicales de una célula vegetal es matarse a propósito. ¿Para qué?", o:[
+      {t:"Para encerrar la amenaza ahí mismo y que no se pase a las células vecinas.",ok:true,fb:"Correcto. No es que se rinda: es estrategia de contención."},
+      {t:"Porque le da vergüenza no poder defenderse.",ok:false,fb:"Jaja no —aunque el artículo sí habla de vergüenza, para otra cosa. Esto es pura estrategia de contención."},
+      {t:"Para ahorrar energía el resto del día.",ok:false,fb:"Nel. El suicidio es para encerrar la amenaza, no para descansar."}
+    ]},
+    { q:"¿Qué es lo que delata que algo te está comiendo, aunque no lo veas?", o:[
+      {t:"Los mismos pedacitos de pared que el microbio se come para alimentarse.",ok:true,fb:"Eso. Lo que alimenta al enemigo también lo delata."},
+      {t:"El ruido que hace al masticar.",ok:false,fb:"No hay ruido que valga: lo que te delata son las migajas que suelta, no el sonido."},
+      {t:"Un olor especial que suelta el invasor.",ok:false,fb:"Nel, son las migajas de tu propia pared, no un olor."}
+    ]},
+    { q:"Ya sabes que algo te ataca. ¿Qué te dice exactamente quién es?", o:[
+      {t:"Su “apellido” molecular: un azúcar de armadura que el hongo no puede esconder del todo, o pedacitos de flagelo en la bacteria.",ok:true,fb:"Así es. Cada antena-pregunta reconoce una firma distinta."},
+      {t:"El tamaño de la mordida.",ok:false,fb:"No es tamaño, es firma molecular: el “apellido” del hongo o de la bacteria."},
+      {t:"La hora del día en que ataca.",ok:false,fb:"Nel, lo que identifica es la firma molecular, no el reloj."}
+    ]},
+    { q:"¿Por qué el microbio no se traga la pared de un solo bocado?", o:[
+      {t:"La celulosa es una cadena de miles de glucosas, un cable larguísimo; tiene que cortarlo en pedacitos primero.",ok:true,fb:"Correcto, y esos cortes son justo las migajas que te delatan."},
+      {t:"Porque le queda grande la boca.",ok:false,fb:"Jaja no. Es que la celulosa es un cable larguísimo; hay que cortarlo en pedacitos."},
+      {t:"Porque está prohibido por las buenas costumbres microbianas.",ok:false,fb:"Nel. Pura química: un cable de miles de glucosas no se traga entero."}
+    ]},
+    { q:"¿Qué técnica usaron en este trabajo para ver, átomo por átomo, a la migaja tocando la antena?", o:[
+      {t:"Cristalografía de rayos X.",ok:true,fb:"Esa. La técnica que usaron aquí para leer la estructura a esa escala."},
+      {t:"Una lupa muy, muy potente.",ok:false,fb:"Ni la mejor lupa llega a esa escala. Fue cristalografía de rayos X."},
+      {t:"Un microscopio de cocina modificado.",ok:false,fb:"Nel, aunque sonaría práctico. Fue cristalografía de rayos X."}
+    ]},
+    { q:"¿Cuántas antenas de este tipo puede llegar a tener una sola planta?", o:[
+      {t:"Cientos; algunas plantas, hasta miles.",ok:true,fb:"Así es. Un ejército de formas distintas de enterarse."},
+      {t:"Una sola, bien entrenada.",ok:false,fb:"Al contrario: son cientos, a veces miles, cada una para una firma distinta."},
+      {t:"Un par, nada más, para no gastar energía.",ok:false,fb:"Nel, son cientos, hasta miles."}
+    ]},
+    { q:"El sol te toca dos veces, como luz y como calor. Según el artículo, ¿qué tienen en común esas dos formas de tocarte?", o:[
+      {t:"Son la misma cosa —fotones— solo que en otra frecuencia.",ok:true,fb:"Exacto, ni el infrarrojo se escapa: sigue siendo luz, solo en otra frecuencia."},
+      {t:"Nada: una es onda y la otra es puro calor molecular.",ok:false,fb:"Esa es la trampa. El artículo dice que son la misma radiación, solo cambia la frecuencia."},
+      {t:"Que las dos las inventó la retina.",ok:false,fb:"Jaja no, la retina solo capta una parte. Las dos son la misma radiación."}
+    ]}
+  ];
+
+  // === PERFILES SEGÚN ACIERTOS (0 a 5) ===
+  var PERFILES = [
+    {name:"Antena en modo avión", emoji:"📴", msg:"Ni una señal te llegó. Vuelve a leer: la migaja todavía te está esperando."},
+    {name:"Migaja despistada", emoji:"🧵", msg:"Captaste una seña nomás. Hay más en el aire de lo que crees."},
+    {name:"Antena novata", emoji:"📡", msg:"Ya empiezas a enterarte, pero se te escapan los avisos finos."},
+    {name:"Antena-pregunta", emoji:"🔍", msg:"De las que no atacan sin preguntar primero. Vas armando tu ejército de dudas."},
+    {name:"Receptor de alta precisión", emoji:"⚛️", msg:"Casi atómico tu olfato para esto. Solo te faltó un apellido molecular."},
+    {name:"Centinela de la pared", emoji:"🛡️", msg:"No esperas el luto: sientes la migaja en cuanto cae. Esta es, oficialmente, tuya."}
+  ];
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+    return a;
+  }
+
+  var stage=document.getElementById('stage');
+  var fill=document.getElementById('fill');
+  var counter=document.getElementById('counter');
+  var game, current, score, total;
+
+  function start(){
+    game = shuffle(BANK).slice(0, Math.min(PER_GAME, BANK.length));
+    total = game.length;
+    current = 0; score = 0;
+    render(0);
+  }
+
+  function render(i){
+    var data = game[i];
+    counter.textContent = 'Pregunta ' + (i+1) + ' de ' + total;
+    fill.style.width = (i/total*100) + '%';
+    try{ window.__correctText = data.o.filter(function(o){return o.ok;})[0].t; }catch(e){}
+    var opts = shuffle(data.o);
+    var q=document.createElement('div'); q.className='q';
+    var h=document.createElement('p'); h.className='q-text'; h.textContent=data.q; q.appendChild(h);
+    var wrap=document.createElement('div'); wrap.className='opts';
+    var buttons=[];
+    opts.forEach(function(op){
+      var b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=op.t;
+      b.addEventListener('click', function(){
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        if(op.ok) score++;
+        buttons.forEach(function(bb,idx){ bb.disabled=true; if(opts[idx].ok) bb.classList.add('ok'); });
+        if(!op.ok) b.classList.add('no');
+        var foot=document.createElement('div'); foot.className='foot';
+        var fb=document.createElement('p'); fb.className='fb'; fb.textContent=op.fb;
+        var next=document.createElement('button'); next.className='btn'; next.type='button';
+        next.textContent = (current===total-1) ? 'Ver mi antena →' : 'Siguiente →';
+        next.addEventListener('click', advance);
+        foot.appendChild(fb); foot.appendChild(next); q.appendChild(foot);
+      });
+      buttons.push(b); wrap.appendChild(b);
+    });
+    q.appendChild(wrap);
+    stage.innerHTML=''; stage.appendChild(q);
+  }
+
+  function advance(){ current++; if(current>=total) finish(); else render(current); }
+
+  function finish(){
+    fill.style.width='100%'; counter.textContent='Resultado';
+    var res = PERFILES[Math.max(0, Math.min(score, PERFILES.length-1))];
+    var r=document.createElement('div'); r.className='result';
+    var e=document.createElement('div'); e.className='emoji'; e.textContent=res.emoji;
+    var name=document.createElement('p'); name.className='res-name'; name.textContent=res.name;
+    var sc=document.createElement('p'); sc.className='score-num'; sc.textContent=score+' de '+total+' aciertos';
+    var m=document.createElement('p'); m.className='res-msg'; m.textContent=res.msg;
+    var btns=document.createElement('div'); btns.className='result-btns';
+    var share=document.createElement('button'); share.className='btn'; share.type='button';
+    share.textContent='Compartir mi antena 📡';
+    share.addEventListener('click', function(){
+      var txt='Resulté "'+res.name+'" '+res.emoji+' en el quiz de Fitosensible. ¿Y tú qué tan buena antena eres? 📡';
+      var url='https://wa.me/?text=' + encodeURIComponent(txt + ' ' + SHARE_URL);
+      window.open(url, '_blank');
+    });
+    var retry=document.createElement('button'); retry.className='btn btn-ghost'; retry.type='button';
+    retry.textContent='↻ Otra ronda';
+    retry.addEventListener('click', start);
+    btns.appendChild(share); btns.appendChild(retry);
+    r.appendChild(e); r.appendChild(name); r.appendChild(sc); r.appendChild(m); r.appendChild(btns);
+    stage.innerHTML=''; stage.appendChild(r);
+  }
+
+  // Ajusta la altura del iframe a su contenido (mismo dominio => puede tocar su propio frame).
+  function fitHeight(){
+    try{
+      var c=document.querySelector('.card'); if(!c) return;
+      var h=Math.ceil(c.getBoundingClientRect().height)+20;
+      if(window.frameElement){ window.frameElement.style.height = h + 'px'; }
+    }catch(e){}
+  }
+  if(window.ResizeObserver){ try{ new ResizeObserver(fitHeight).observe(document.querySelector('.card')); }catch(e){} }
+  window.addEventListener('load', fitHeight);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitHeight); }
+
+  start();
+  fitHeight();
+})();
+</script>
+</body>
+</html>
